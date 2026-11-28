@@ -1,0 +1,74 @@
+/* ===================================================================
+   NACHT-SYSTEM
+   Schwarze Flaechen bekommen Tiefe: unscharfe Formen in drei Ebenen,
+   dazu langsam ziehendes Rauchlicht. Helle Flaechen bleiben still.
+   Eingebaut wird das zur Laufzeit von /assets/js/nacht.js.
+   =================================================================== */
+:root{
+  --n-weiss:#F9F9F9;
+  --n-orange:#E85002;
+  --n-licht:#F16001;
+  --n-tief:#C10801;
+}
+
+/* Wirt: nur Ueberlauf und Stapelkontext. Bewusst KEINE Regel auf Kinder -
+   ein Kindselektor wuerde absolut gesetzte Deko aus dem Layout reissen. */
+.nacht-wirt{position:relative;overflow:hidden;isolation:isolate}
+
+.feld{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lage{position:absolute;inset:-14%}
+.lage.fern {filter:blur(42px)}
+.lage.mitte{filter:blur(19px)}
+.lage.nah  {filter:blur(7px)}
+.lage s{position:absolute;display:block;will-change:transform,opacity}
+.lage u{display:block;width:100%;height:100%;will-change:transform}
+.lage u svg{width:100%;height:100%;display:block;overflow:visible}
+
+.rauch{position:absolute;inset:-25%;z-index:1;pointer-events:none;mix-blend-mode:screen;filter:blur(44px)}
+.rauch i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.rauch .a{width:46%;aspect-ratio:1;right:4%;top:-14%;
+  background:radial-gradient(circle,rgba(241,96,1,.22),transparent 66%);animation:n-zieh1 46s ease-in-out infinite}
+.rauch .b{width:34%;aspect-ratio:1;right:22%;bottom:-24%;
+  background:radial-gradient(circle,rgba(193,8,1,.17),transparent 68%);animation:n-zieh2 63s ease-in-out infinite}
+.rauch .c{width:28%;aspect-ratio:1;left:-6%;bottom:-18%;
+  background:radial-gradient(circle,rgba(232,80,2,.12),transparent 68%);animation:n-zieh2 72s ease-in-out infinite reverse}
+@keyframes n-zieh1{0%{transform:translate3d(0,0,0) scale(1)}28%{transform:translate3d(-5%,4%,0) scale(1.1)}
+  55%{transform:translate3d(3%,-3%,0) scale(.94)}78%{transform:translate3d(-2%,6%,0) scale(1.06)}100%{transform:translate3d(0,0,0) scale(1)}}
+@keyframes n-zieh2{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(7%,-6%,0) scale(1.14)}
+  66%{transform:translate3d(-4%,3%,0) scale(.9)}100%{transform:translate3d(0,0,0) scale(1)}}
+
+/* Die "Wand": duenner Schleier ueber dem Feld, damit es dahinter wirkt */
+.wand{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(130% 110% at 50% 46%, transparent 32%, rgba(10,10,10,.5) 100%)}
+
+/* Inhalt ueber Feld und Rauch heben - nur ausgewiesene Inhaltsrahmen,
+   nie ein pauschaler Kindselektor. */
+.nacht-wirt > .grid,
+.nacht-wirt > .wrap,
+.nacht-wirt > .frame,
+.nacht-wirt > .nacht-inhalt{position:relative;z-index:3}
+
+/* Ausserhalb des Bildes ruhen die Animationen: schont den Akku. */
+.nacht-ruht .lage s,.nacht-ruht .lage u,.nacht-ruht .rauch i{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .lage s,.lage u,.rauch i{animation:none!important}
+}
+
+/* ===================================================================
+   STARTSEITE: der Hero wird zur Nachtflaeche
+   =================================================================== */
+#top{background:var(--fg);color:#fff;border-top-color:var(--fg)}
+#top .eyebrow{color:#FF8A2E}
+#top .eyebrow span{color:#fff!important}
+#top .hero__h1{color:#fff}
+#top .hero__h1 .red{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+#top .lead{color:#CFCAC2}
+#top .micro{color:#9A958D}
+/* Deko-Formen im Hero: Schwarz waere auf Schwarz unsichtbar */
+#top .shp{--c:#F9F9F9}
+#top .shp.c-red{--c:var(--accent)}
+/* Knoepfe: der schwarze Primaerknopf verschwindet auf Schwarz */
+#top .btn--primary{background:#F9F9F9;color:var(--fg);border-color:#F9F9F9}
+#top .btn--primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+#top .btn--secondary{background:transparent;color:#fff;border-color:#fff}
+#top .btn--secondary:hover{background:#fff;color:var(--fg)}

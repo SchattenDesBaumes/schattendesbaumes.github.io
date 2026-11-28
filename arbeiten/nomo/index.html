@@ -34,11 +34,11 @@
 
 /* ---------- TOKENS ---------- */
 :root{
-  --bg:#ffffff;
+  --bg:#F4F1EC;
   --fg:#000000;
-  --muted:#f2f2f2;
-  --accent:#ff3000;          /* Swiss Red: Flächen, Signale */
-  --accent-ink:#d42a00;      /* Swiss Red für kleine Schrift auf Weiß (AA) */
+  --muted:#EAE5DC;
+  --accent:#E85002;          /* Swiss Red: Flächen, Signale */
+  --accent-ink:#C10801;      /* Swiss Red für kleine Schrift auf Weiß (AA) */
   --gray:#5c5c5c;
   --border:#000000;
   --b:4px;                   /* Strukturlinie */
@@ -1165,6 +1165,7 @@ ol.fx{list-style:none;margin:0;padding:0}
 .site-header .m1-btn__icon i{background:var(--fg)}
 .menu-open .site-header .m1-btn__icon{background:#fff}
 </style>
+  <link rel="stylesheet" href="/assets/css/nacht.css">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1467,5 +1468,6 @@ ol.fx{list-style:none;margin:0;padding:0}
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on=es[0].isIntersecting; if(on) f() }).observe(sec); else { on=true; f() }
 })();
 </script>
+<script src="/assets/js/nacht.js" defer></script>
 </body>
 </html>

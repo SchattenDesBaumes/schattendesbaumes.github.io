@@ -34,11 +34,11 @@
 
 /* ---------- TOKENS ---------- */
 :root{
-  --bg:#ffffff;
+  --bg:#F4F1EC;
   --fg:#000000;
-  --muted:#f2f2f2;
-  --accent:#ff3000;          /* Swiss Red: Flächen, Signale */
-  --accent-ink:#d42a00;      /* Swiss Red für kleine Schrift auf Weiß (AA) */
+  --muted:#EAE5DC;
+  --accent:#E85002;          /* Swiss Red: Flächen, Signale */
+  --accent-ink:#C10801;      /* Swiss Red für kleine Schrift auf Weiß (AA) */
   --gray:#5c5c5c;
   --border:#000000;
   --b:4px;                   /* Strukturlinie */
@@ -1107,7 +1107,7 @@ ol.fx{list-style:none;margin:0;padding:0}
 .em-logos{display:grid;grid-template-columns:1fr 1fr;border:var(--b2) solid var(--fg)}
 .em-logo{margin:0;display:grid;place-items:center;padding:clamp(1.5rem,4vw,3rem)}
 .em-logo img{width:min(100%,22rem);height:auto;display:block}
-.em-logo--light{background:#f2f2f2;border-right:var(--b2) solid var(--fg)}
+.em-logo--light{background:var(--muted);border-right:var(--b2) solid var(--fg)}
 .em-logo--dark{background:#0F1E27}
 .em-logos__txt{grid-column:1/-1;margin:0;padding:1rem 1.25rem;border-top:var(--b2) solid var(--fg);background:#fff;font-size:.9375rem}
 .em-sw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:var(--b2) solid var(--fg);background:#fff}
@@ -1224,6 +1224,7 @@ ol.fx{list-style:none;margin:0;padding:0}
 .spc-time figcaption{margin-top:.45rem;font-size:.625rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .spc-time figcaption span{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:#9a9a9a;font-size:.6875rem;margin-top:.15rem}
 </style>
+  <link rel="stylesheet" href="/assets/css/nacht.css">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1545,5 +1546,6 @@ ol.fx{list-style:none;margin:0;padding:0}
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on=es[0].isIntersecting; if(on) f() }).observe(sec); else { on=true; f() }
 })();
 </script>
+<script src="/assets/js/nacht.js" defer></script>
 </body>
 </html>
