@@ -66,9 +66,12 @@
 #top .micro{color:#9A958D}
 /* Die alte scharfe Formenebene im Hero wird vom Tiefenfeld abgeloest.
    Beides zusammen ergibt zwei konkurrierende Formensysteme uebereinander.
-   Der Kreis und das Quadrat hinter dem Portraet bleiben, die gehoeren
-   zur Bildkomposition. */
-#top .hero__front{display:none}
+   Beide Ebenen raus: .hero__front und .hero__shapes mit ihren 32 Formen.
+   Das Skript setzt .hero__shapes zur Laufzeit wieder sichtbar, deshalb
+   braucht es hier !important.
+   .hero__photo-wrap bleibt - darin stecken Portraet, Rahmen und Kreis. */
+#top .hero__front{display:none!important}
+#top .hero__shapes{display:none!important}
 /* Knoepfe: der schwarze Primaerknopf verschwindet auf Schwarz */
 #top .btn--primary{background:#F9F9F9;color:var(--fg);border-color:#F9F9F9}
 #top .btn--primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
