@@ -64,9 +64,11 @@
 #top .hero__h1 .red{color:var(--accent);-webkit-text-fill-color:var(--accent)}
 #top .lead{color:#CFCAC2}
 #top .micro{color:#9A958D}
-/* Deko-Formen im Hero: Schwarz waere auf Schwarz unsichtbar */
-#top .shp{--c:#F9F9F9}
-#top .shp.c-red{--c:var(--accent)}
+/* Die alte scharfe Formenebene im Hero wird vom Tiefenfeld abgeloest.
+   Beides zusammen ergibt zwei konkurrierende Formensysteme uebereinander.
+   Der Kreis und das Quadrat hinter dem Portraet bleiben, die gehoeren
+   zur Bildkomposition. */
+#top .hero__front{display:none}
 /* Knoepfe: der schwarze Primaerknopf verschwindet auf Schwarz */
 #top .btn--primary{background:#F9F9F9;color:var(--fg);border-color:#F9F9F9}
 #top .btn--primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
