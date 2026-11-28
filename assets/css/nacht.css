@@ -89,3 +89,12 @@
   .footer__col a{overflow-wrap:anywhere;font-size:.9375rem;line-height:1.35;
                  min-height:0;padding-block:.35rem}
 }
+
+/* Im Hero bleibt nur das Portraet stehen. Alles Dekorative daneben
+   wird vom Tiefenfeld im Hintergrund abgeloest:
+   - hero__circle   der orange Kreis hinter dem Bild
+   - hero__tick     die beiden Eckwinkel
+   - die Rahmen von hero__art, die als Linien durchs Bild laufen */
+#top .hero__circle,
+#top .hero__tick{display:none!important}
+#top .hero__art{border:0!important}
