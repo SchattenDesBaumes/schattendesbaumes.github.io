@@ -74,3 +74,15 @@
 #top .btn--primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 #top .btn--secondary{background:transparent;color:#fff;border-color:#fff}
 #top .btn--secondary:hover{background:#fff;color:var(--fg)}
+
+/* ===================================================================
+   FOOTER: Spaltenueberlauf im Laptop-Band
+   Ab 1024 px bekommt jede Spalte 2 von 12 Rasterspalten, das sind dort
+   137 bis 191 px. "sidar.arbeit@gmail.com" braucht 196 px und lief in
+   die Nachbarspalte. Die Spalten zu verbreitern geht nicht, die
+   Wortmarke braucht den Platz - also darf der lange Link umbrechen.
+   =================================================================== */
+@media (min-width:64rem) and (max-width:90rem){
+  .footer__col a{overflow-wrap:anywhere;font-size:.9375rem;line-height:1.35;
+                 min-height:0;padding-block:.35rem}
+}
