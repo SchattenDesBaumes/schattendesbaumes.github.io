@@ -98,3 +98,10 @@
 #top .hero__circle,
 #top .hero__tick{display:none!important}
 #top .hero__art{border:0!important}
+
+/* Hero: .hero__main steht auf justify-content:space-between. Da der Hero
+   volle Bildschirmhoehe hat, landet der gesamte Leerraum zwischen
+   Ueberschrift und Flaechentext - auf hohen Schirmen ueber 200 px.
+   Der Textblock wird stattdessen als Einheit mittig gesetzt, der
+   Abstand kommt nur noch aus gap. */
+#top .hero__main{justify-content:center;gap:clamp(1.25rem,2.2vw,2rem)}
