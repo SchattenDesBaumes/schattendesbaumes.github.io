@@ -121,3 +121,25 @@
    ganzen Abschnitt. Rund halbiert, damit sie Abbinder bleibt und nicht
    zur zweiten Ueberschrift wird. */
 .footer__brand .wm{font-size:clamp(2rem,4.6vw,3.5rem)}
+
+/* ===================================================================
+   ABSTAENDE
+   =================================================================== */
+
+/* "Ueber mich": Das Polster lag nur auf der Textspalte (padding-top auf
+   .about__text), die Bildspalte bekam keines. Auf dem Desktop klebte das
+   Foto dadurch direkt am schwarzen Streifen darueber - gemessen 0 px oben
+   gegen 72 px unten. Das Polster gehoert an den Abschnitt, nicht an eine
+   Spalte, und faellt groesszuegiger aus. */
+.about{padding-top:calc(var(--pad-y) * 1.5);padding-bottom:calc(var(--pad-y) * 1.5)}
+.about__text{padding-top:0!important}
+.about__media{margin-top:0}
+
+/* Kontakt: nahm mit 528 px zu viel Hoehe fuer einen Abbinder.
+   Polster, Ueberschrift und Zeilenabstand deutlich zurueck. */
+.contact .grid{padding-block:calc(var(--pad-y) * .5);row-gap:.85rem}
+.contact .h2{font-size:clamp(1.75rem,3.6vw,2.75rem);line-height:.95}
+.contact__circle{width:clamp(9rem,24vw,20rem)}
+/* Auf den Unterseiten steht mehr Inhalt im Kontaktblock, dort traegt
+   der Innenabstand zusaetzlich auf. */
+.contact__body{gap:1.25rem}
