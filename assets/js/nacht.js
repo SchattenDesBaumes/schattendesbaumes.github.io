@@ -50,19 +50,32 @@
     stilBlock.textContent += '\n' + txt;
   }
 
-  function baueFeld(feld){
+  /* Flache Streifen (unter 250 px hoch) brauchen eigene Werte: dort werden
+     die Formen an der HOEHE bemessen statt an der Breite, sonst ragen sie
+     oben und unten heraus und wirken als Balken statt als Form. */
+  var EBENEN_FLACH=[
+    {k:'fern',  n:5, gr:[55,95], op:[.075,.12], dauer:[150,240], bahn:[2,5], orange:.30, stufe:0},
+    {k:'nah',   n:3, gr:[28,52], op:[.13,.19],  dauer:[80,140],  bahn:[5,10], orange:.25, stufe:1}
+  ];
+
+  function baueFeld(feld, flach){
     var regeln=[];
-    EBENEN.forEach(function(E){
+    (flach ? EBENEN_FLACH : EBENEN).forEach(function(E){
       var lage=document.createElement('div');
-      lage.className='lage '+E.k;
+      lage.className='lage '+E.k+(flach?' flach':'');
       for(var i=0;i<E.n;i++){
         var name=pick(NAMEN), gr=r(E.gr[0],E.gr[1]);
         var farbe=Math.random()<E.orange ? (Math.random()<.4?L:O) : W;
         var endOp=r(E.op[0],E.op[1]);
 
         var huelle=document.createElement('s');   /* macht den Eingang */
-        huelle.style.width=gr+'%'; huelle.style.aspectRatio='1';
-        huelle.style.left=r(-8,88)+'%'; huelle.style.top=r(-10,86)+'%';
+        if(flach){
+          huelle.style.height=gr+'%'; huelle.style.aspectRatio='1';
+          huelle.style.left=r(-4,96)+'%'; huelle.style.top=r(-28,54)+'%';
+        } else {
+          huelle.style.width=gr+'%'; huelle.style.aspectRatio='1';
+          huelle.style.left=r(-8,88)+'%'; huelle.style.top=r(-10,86)+'%';
+        }
         var kern=document.createElement('u');     /* macht die Umlaufbahn */
         kern.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+FORM[name](farbe)+'</svg>';
 
@@ -117,11 +130,12 @@
     if(el.closest('.nacht-wirt')) return;                      /* nicht verschachteln */
     if(!istDunkel(el)) return;
     var h=el.getBoundingClientRect().height;
-    if(h < 80) return;                                         /* Header und Chips: nichts */
+    if(el.closest('header, .site-header, nav')) return;         /* Menue bleibt frei */
+    if(h < 80) return;                                         /* Chips und Kleinkram: nichts */
     if(el.hasAttribute('data-nacht-aus')) return;
 
     el.classList.add('nacht-wirt','nacht-ruht');
-    if(h >= 250){
+    if(h >= 110){
       var feld=document.createElement('div');
       feld.className='feld'; feld.setAttribute('aria-hidden','true');
       el.insertBefore(feld, el.firstChild);
@@ -130,6 +144,7 @@
       wand.className='wand'; wand.setAttribute('aria-hidden','true');
       el.insertBefore(wand, el.children[2] || null);
       el.setAttribute('data-feld-offen','1');
+      if(h < 250) el.setAttribute('data-flach','1');           /* flacher Streifen */
     } else {
       el.insertBefore(rauch(), el.firstChild);                 /* nur Licht */
     }
@@ -144,7 +159,7 @@
           e.target.classList.remove('nacht-ruht');
           if(e.target.getAttribute('data-feld-offen')==='1'){
             e.target.removeAttribute('data-feld-offen');
-            baueFeld(e.target.querySelector('.feld'));
+            baueFeld(e.target.querySelector('.feld'), e.target.hasAttribute('data-flach'));
           }
         } else {
           e.target.classList.add('nacht-ruht');
@@ -157,7 +172,7 @@
   } else {
     wirte.forEach(function(w){
       w.classList.remove('nacht-ruht');
-      var f=w.querySelector('.feld'); if(f) baueFeld(f);
+      var f=w.querySelector('.feld'); if(f) baueFeld(f, w.hasAttribute('data-flach'));
     });
   }
 })();

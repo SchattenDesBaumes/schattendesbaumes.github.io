@@ -20,6 +20,11 @@
 .lage.fern {filter:blur(42px)}
 .lage.mitte{filter:blur(19px)}
 .lage.nah  {filter:blur(7px)}
+/* Flache Streifen: schwaechere Unschaerfe, sonst verwischt alles zu einem
+   Schleier, weil die Flaeche nur rund 150 px hoch ist. */
+.lage.flach.fern{filter:blur(24px)}
+.lage.flach.nah {filter:blur(6px)}
+.lage.flach{inset:-6% -14%}
 .lage s{position:absolute;display:block;will-change:transform,opacity}
 .lage u{display:block;width:100%;height:100%;will-change:transform}
 .lage u svg{width:100%;height:100%;display:block;overflow:visible}
@@ -105,3 +110,9 @@
    Der Textblock wird stattdessen als Einheit mittig gesetzt, der
    Abstand kommt nur noch aus gap. */
 #top .hero__main{justify-content:center;gap:clamp(1.25rem,2.2vw,2rem)}
+
+
+/* Footer: die Wortmarke stand auf bis zu 112 px und dominierte den
+   ganzen Abschnitt. Rund halbiert, damit sie Abbinder bleibt und nicht
+   zur zweiten Ueberschrift wird. */
+.footer__brand .wm{font-size:clamp(2rem,4.6vw,3.5rem)}
