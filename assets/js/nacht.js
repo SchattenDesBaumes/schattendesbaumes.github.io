@@ -53,9 +53,12 @@
   /* Flache Streifen (unter 250 px hoch) brauchen eigene Werte: dort werden
      die Formen an der HOEHE bemessen statt an der Breite, sonst ragen sie
      oben und unten heraus und wirken als Balken statt als Form. */
+  /* Werte hoeher als beim Hero: die Deko liegt jetzt hinter dem Inhalt und
+     bekommt keine Aufhellung mehr davon geschenkt. Ausserdem ist die
+     Flaeche flach, die Formen haben also wenig Platz zum Wirken. */
   var EBENEN_FLACH=[
-    {k:'fern',  n:5, gr:[55,95], op:[.075,.12], dauer:[150,240], bahn:[2,5], orange:.30, stufe:0},
-    {k:'nah',   n:3, gr:[28,52], op:[.13,.19],  dauer:[80,140],  bahn:[5,10], orange:.25, stufe:1}
+    {k:'fern',  n:5, gr:[55,95], op:[.10,.16], dauer:[150,240], bahn:[2,5], orange:.32, stufe:0},
+    {k:'nah',   n:3, gr:[28,52], op:[.17,.23], dauer:[80,140],  bahn:[5,10], orange:.28, stufe:1}
   ];
 
   function baueFeld(feld, flach){
