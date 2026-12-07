@@ -1135,7 +1135,7 @@ ol.fx{list-style:none;margin:0;padding:0}
 .site-header .m1-btn__icon i{background:var(--fg)}
 .menu-open .site-header .m1-btn__icon{background:#fff}
 </style>
-  <link rel="stylesheet" href="/assets/css/nacht.css?v=6">
+  <link rel="stylesheet" href="/assets/css/nacht.css?v=7">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1188,6 +1188,7 @@ ol.fx{list-style:none;margin:0;padding:0}
     </div>
   </header>
 
+  <div class="cs-dunkel" data-nacht>
   <section class="flowsec flowsec--dark" aria-labelledby="vid-h">
     <div class="wrap flowwrap">
       <h2 class="label flow__label" id="vid-h">Der Spot</h2>
@@ -1196,11 +1197,16 @@ ol.fx{list-style:none;margin:0;padding:0}
         <button type="button" class="yt__btn" aria-label="Spot abspielen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><span>Spot abspielen</span></button>
         <p class="yt__note">Beim Abspielen wird das Video von YouTube geladen. Dabei werden Daten an YouTube (Google) übertragen. <a href="/datenschutz/">Datenschutz</a></p>
       </div>
+    </div>
+  </section>
 
-      <h2 class="label flow__label">Drei Bedingungen, die alles bestimmt haben</h2>
+  <section class="flowsec flowsec--dark" aria-labelledby="drei-bedingungen-die-all-2">
+    <div class="wrap flowwrap">
+      <h2 class="label flow__label" id="drei-bedingungen-die-all-2">Drei Bedingungen, die alles bestimmt haben</h2>
       <ul class="guards guards--3"><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><strong>Ohne Ton</strong><span class="flow__d">Die Screens in den Stationen laufen stumm. Alles muss über Bild und Bewegung verstanden werden.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-7 3 3v5M8 12l2-4h4l2 4 3 1M12 14l-3-1"/></svg><strong>Im Vorbeigehen</strong><span class="flow__d">Die meisten sehen nur kurz hin. Deshalb ist der Stil bewusst reduziert.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>10 bis 15 Sekunden</strong><span class="flow__d">Für die ganze Aussage bleibt nur ein kurzer Spot.</span></li></ul>
     </div>
   </section>
+  </div>
 
   <div class="cs-body grid wrap">
     <dl class="cs-facts">
@@ -1409,6 +1415,6 @@ ol.fx{list-style:none;margin:0;padding:0}
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on=es[0].isIntersecting; if(on) f() }).observe(sec); else { on=true; f() }
 })();
 </script>
-<script src="/assets/js/nacht.js?v=6" defer></script>
+<script src="/assets/js/nacht.js?v=7" defer></script>
 </body>
 </html>

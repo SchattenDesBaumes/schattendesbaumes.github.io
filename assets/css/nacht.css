@@ -67,26 +67,26 @@
 /* ===================================================================
    STARTSEITE: der Hero wird zur Nachtflaeche
    =================================================================== */
-#top{background:var(--fg);color:#fff;border-top-color:var(--fg)}
-#top .eyebrow{color:#FF8A2E}
-#top .eyebrow span{color:#fff!important}
-#top .hero__h1{color:#fff}
-#top .hero__h1 .red{color:var(--accent);-webkit-text-fill-color:var(--accent)}
-#top .lead{color:#CFCAC2}
-#top .micro{color:#9A958D}
+.hero#top{background:var(--fg);color:#fff;border-top-color:var(--fg)}
+.hero#top .eyebrow{color:#FF8A2E}
+.hero#top .eyebrow span{color:#fff!important}
+.hero#top .hero__h1{color:#fff}
+.hero#top .hero__h1 .red{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.hero#top .lead{color:#CFCAC2}
+.hero#top .micro{color:#9A958D}
 /* Die alte scharfe Formenebene im Hero wird vom Tiefenfeld abgeloest.
    Beides zusammen ergibt zwei konkurrierende Formensysteme uebereinander.
    Beide Ebenen raus: .hero__front und .hero__shapes mit ihren 32 Formen.
    Das Skript setzt .hero__shapes zur Laufzeit wieder sichtbar, deshalb
    braucht es hier !important.
    .hero__photo-wrap bleibt - darin stecken Portraet, Rahmen und Kreis. */
-#top .hero__front{display:none!important}
-#top .hero__shapes{display:none!important}
+.hero#top .hero__front{display:none!important}
+.hero#top .hero__shapes{display:none!important}
 /* Knoepfe: der schwarze Primaerknopf verschwindet auf Schwarz */
-#top .btn--primary{background:#F9F9F9;color:var(--fg);border-color:#F9F9F9}
-#top .btn--primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-#top .btn--secondary{background:transparent;color:#fff;border-color:#fff}
-#top .btn--secondary:hover{background:#fff;color:var(--fg)}
+.hero#top .btn--primary{background:#F9F9F9;color:var(--fg);border-color:#F9F9F9}
+.hero#top .btn--primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero#top .btn--secondary{background:transparent;color:#fff;border-color:#fff}
+.hero#top .btn--secondary:hover{background:#fff;color:var(--fg)}
 
 /* ===================================================================
    FOOTER: Spaltenueberlauf im Laptop-Band
@@ -105,16 +105,16 @@
    - hero__circle   der orange Kreis hinter dem Bild
    - hero__tick     die beiden Eckwinkel
    - die Rahmen von hero__art, die als Linien durchs Bild laufen */
-#top .hero__circle,
-#top .hero__tick{display:none!important}
-#top .hero__art{border:0!important}
+.hero#top .hero__circle,
+.hero#top .hero__tick{display:none!important}
+.hero#top .hero__art{border:0!important}
 
 /* Hero: .hero__main steht auf justify-content:space-between. Da der Hero
    volle Bildschirmhoehe hat, landet der gesamte Leerraum zwischen
    Ueberschrift und Flaechentext - auf hohen Schirmen ueber 200 px.
    Der Textblock wird stattdessen als Einheit mittig gesetzt, der
    Abstand kommt nur noch aus gap. */
-#top .hero__main{justify-content:center;gap:clamp(1.25rem,2.2vw,2rem)}
+.hero#top .hero__main{justify-content:center;gap:clamp(1.25rem,2.2vw,2rem)}
 
 
 /* Footer: die Wortmarke stand auf bis zu 112 px und dominierte den
@@ -143,3 +143,105 @@
 /* Auf den Unterseiten steht mehr Inhalt im Kontaktblock, dort traegt
    der Innenabstand zusaetzlich auf. */
 .contact__body{gap:1.25rem}
+
+/* ===================================================================
+   UNTERSEITEN: dunkle Abschnitte bekommen dasselbe Tiefenfeld wie der
+   Hero. Das orange Gitter (24-px-Raster, #FF3000) wird abgeschaltet -
+   es lag als eigene Ebene ueber dem Feld und war ein zweites, hartes
+   Formensystem neben dem weichen. Das Feld selbst haengt nacht.js an
+   jede dunkle Flaeche ueber 250 px, also auch hier schon.
+   =================================================================== */
+.flowsec--dark::before{display:none!important}
+
+/* ===================================================================
+   UNTERSEITEN: Brotkrumen-Zeile ("Alle Arbeiten")
+   Sie traegt id="top" wie der Hero der Startseite und wurde deshalb
+   von der Hero-Regel oben mit schwarz gefuellt. Zusammen mit dem
+   ohnehin schwarzen Header ergab das einen durchgehenden schwarzen
+   Block ohne erkennbare Kante. Die Hero-Regel gilt jetzt nur noch fuer
+   .hero#top; hier wird die Zeile als eigener heller Streifen gesetzt.
+   =================================================================== */
+.ref-top{background:var(--bg);color:var(--fg)}
+.ref-top .back{color:var(--fg)}
+.ref-top .back:hover{color:var(--accent-ink)}
+
+/* ===================================================================
+   BUEHNEN: eine Sektion = ein Bildschirm
+   Vorher stand auf den Case-Seiten der gesamte Bildteil in EINEM
+   dunklen Abschnitt: auf EMS Loccum 2532 px, also drei Bildschirme am
+   Stueck. Man scrollte dreimal und war immer noch im selben Abschnitt.
+   Jeder Abschnitt bekommt jetzt mindestens eine Bildschirmhoehe, der
+   Inhalt sitzt darin mittig, und Bilder werden auf die verfuegbare
+   Hoehe gedeckelt statt auf eine feste Breite. Damit passt jede
+   Sektion auf jeden Schirm - Handy, Laptop, Desktop, Widescreen.
+   =================================================================== */
+.flowsec,
+.cs-body{
+  /* 8 px = das Polster aus scroll-padding-top, damit die Sektion nach
+     dem Einrasten exakt unter dem Header sitzt und nicht 8 px ueberlaeuft. */
+  min-height:calc(100svh - var(--hdr-h,68px) - 8px);
+  display:grid;align-content:center;
+}
+.flowsec > .flowwrap{width:100%}
+
+/* Bilder und Medien duerfen nie hoeher werden als der Platz, der nach
+   Header, Label und Polster uebrig bleibt. --buehne ist dieser Rest. */
+.flowsec{--buehne:calc(100svh - var(--hdr-h,68px) - 9rem)}
+.flowsec .em-hero{max-width:min(1100px,calc(var(--buehne) * 1.63))}
+.flowsec .em-panel img{max-height:calc(var(--buehne) - 3.75rem);height:auto;object-fit:contain}
+.flowsec .em-logo img,
+.flowsec figure > img:not([class]){max-height:var(--buehne);height:auto;object-fit:contain}
+.flowsec .em-logos{max-height:var(--buehne)}
+
+/* Kapitelmarke: vier schwarze Flaechen hintereinander sind sonst nicht
+   voneinander zu unterscheiden - die 4-px-Rahmen sind Schwarz auf
+   Schwarz. Nummer plus Akzentstrich macht jeden Schirm als eigenes
+   Kapitel lesbar. */
+.cs{counter-reset:buehne}
+.flowsec--dark .flow__label{counter-increment:buehne;display:flex;align-items:center;gap:.75rem}
+.flowsec--dark .flow__label::before{
+  content:counter(buehne,decimal-leading-zero);
+  color:var(--n-orange);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.flowsec--dark .flow__label::after{
+  content:"";flex:0 0 2.5rem;height:2px;background:rgba(249,249,249,.35)}
+
+/* ===================================================================
+   EIN HINTERGRUND FUER DIE GANZE DUNKLE STRECKE
+   Jeder dunkle Abschnitt hatte vorher sein eigenes Tiefenfeld. An jeder
+   Abschnittsgrenze brach das Muster ab - sichtbar als harte waagerechte
+   Kante. Jetzt traegt die Huelle .cs-dunkel den Hintergrund und genau
+   EIN Feld ueber die volle Hoehe; die Abschnitte darin sind durchsichtig
+   und haben keine Rahmen mehr. nacht.js erhoeht die Zahl der Formen und
+   der Rauchbaender passend zur Hoehe (data-dichte), sonst waeren 3000 px
+   mit einer Handvoll Formen besetzt.
+   =================================================================== */
+.cs-dunkel{background:var(--fg);color:#fff;
+  border-top:var(--b) solid var(--fg);border-bottom:var(--b) solid var(--fg)}
+.cs-dunkel > .flowsec{border:0;background:transparent;position:relative;z-index:3}
+.cs-dunkel > .flowsec--dark + .flowsec--dark{border-top:0}
+
+}
+
+/* Weiss auf Weiss: .em-tab setzt "all:unset", erbt dadurch die Schriftfarbe
+   der dunklen Flaeche (#fff) und steht auf eigenem weissem Grund - der
+   inaktive Reiter, die Bildunterschrift und der Zoom-Hinweis waren
+   unsichtbar. Gemessen: color rgb(255,255,255) auf background
+   rgb(255,255,255). Lag schon vorher so auf der Live-Seite. */
+.flowsec--dark .em-tab,
+.flowsec--dark .em-zoom,
+.flowsec--dark figcaption{color:var(--fg)}
+
+/* Projektdaten + Text: der Block lief als einziger noch ueber einen Schirm
+   (Schillerpraxis 1,15 auf Widescreen, bis 1,82 auf dem Handy). Polster und
+   Abstaende zusammengezogen - an der Schriftgroesse wird nichts gedreht,
+   die bleibt lesbar. Was danach noch ueberlaeuft, ist Textmenge und
+   gehoert gekuerzt, nicht geschrumpft. */
+.cs-body{padding-block:clamp(1.75rem,3vw,2.75rem);row-gap:1.5rem}
+.cs-text{gap:1.5rem}
+.cs-facts dt,.cs-facts dd{padding-block:.6rem}
+.cs-facts dt{padding-top:.75rem}
+@media (max-width:1023px){
+  .cs-body{row-gap:1.25rem}
+  .cs-text{gap:1.25rem}
+  .cs-block h3{margin-bottom:.5rem}
+}

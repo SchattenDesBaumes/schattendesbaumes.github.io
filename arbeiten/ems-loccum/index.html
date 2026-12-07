@@ -1153,7 +1153,7 @@ ol.fx{list-style:none;margin:0;padding:0}
 .site-header .m1-btn__icon i{background:var(--fg)}
 .menu-open .site-header .m1-btn__icon{background:#fff}
 </style>
-  <link rel="stylesheet" href="/assets/css/nacht.css?v=6">
+  <link rel="stylesheet" href="/assets/css/nacht.css?v=7">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1206,6 +1206,7 @@ ol.fx{list-style:none;margin:0;padding:0}
     </div>
   </header>
 
+  <div class="cs-dunkel" data-nacht>
   <section class="flowsec flowsec--dark" aria-labelledby="mk-h">
     <div class="wrap flowwrap">
       <h2 class="label flow__label" id="mk-h">Die Broschüre</h2>
@@ -1214,16 +1215,31 @@ ol.fx{list-style:none;margin:0;padding:0}
         <figcaption>Mockup</figcaption>
       </figure>
 
-      <h2 class="label flow__label">Das Logo</h2>
+    </div>
+  </section>
+
+  <section class="flowsec flowsec--dark" aria-labelledby="lg-h">
+    <div class="wrap flowwrap">
+      <h2 class="label flow__label" id="lg-h">Das Logo</h2>
       <div class="em-logos">
         <figure class="em-logo em-logo--light"><img src="/assets/img/arbeiten/ems-loccum/logo-hell.webp" width="640" height="530" alt="Logo von EMS Loccum auf hellem Grund"></figure>
         <figure class="em-logo em-logo--dark"><img src="/assets/img/arbeiten/ems-loccum/logo-dunkel.webp" width="640" height="530" alt="Logo von EMS Loccum auf dunklem Grund"></figure>
         <p class="em-logos__txt">Apfel, Herz und Pulslinie in einer Linie, passend zu den drei Säulen im Claim: Fitness, Gesundheitssport, Ernährung.</p>
       </div>
 
-      <h2 class="label flow__label">Farben</h2>
+    </div>
+  </section>
+
+  <section class="flowsec flowsec--dark" aria-labelledby="fb-h">
+    <div class="wrap flowwrap">
+      <h2 class="label flow__label" id="fb-h">Farben</h2>
       <ul class="em-sw"><li><span class="sw" style="background:#C7D300"></span><strong>Limette</strong><span class="sw__hex">#C7D300</span><span class="sw__use">Logo und Akzente</span></li><li><span class="sw" style="background:#9FC20F"></span><strong>Hellgrün</strong><span class="sw__hex">#9FC20F</span><span class="sw__use">Flächen</span></li><li><span class="sw" style="background:#6DAF00"></span><strong>Grün</strong><span class="sw__hex">#6DAF00</span><span class="sw__use">Verlauf</span></li><li><span class="sw" style="background:#006F10"></span><strong>Dunkelgrün</strong><span class="sw__hex">#006F10</span><span class="sw__use">Verlauf</span></li><li><span class="sw" style="background:#0F1E27"></span><strong>Nachtblau</strong><span class="sw__hex">#0F1E27</span><span class="sw__use">Grund und Text</span></li></ul>
 
+    </div>
+  </section>
+
+  <section class="flowsec flowsec--dark" aria-labelledby="pg-h">
+    <div class="wrap flowwrap">
       <h2 class="label flow__label" id="pg-h">Die Seiten</h2>
       <div class="em-wrap">
       <div class="em-pages" role="tablist" aria-labelledby="pg-h">
@@ -1237,6 +1253,7 @@ ol.fx{list-style:none;margin:0;padding:0}
       </div>
     </div>
   </section>
+  </div>
 
   <div class="cs-body grid wrap">
     <dl class="cs-facts">
@@ -1450,6 +1467,6 @@ ol.fx{list-style:none;margin:0;padding:0}
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on=es[0].isIntersecting; if(on) f() }).observe(sec); else { on=true; f() }
 })();
 </script>
-<script src="/assets/js/nacht.js?v=6" defer></script>
+<script src="/assets/js/nacht.js?v=7" defer></script>
 </body>
 </html>

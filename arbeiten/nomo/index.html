@@ -1165,7 +1165,7 @@ ol.fx{list-style:none;margin:0;padding:0}
 .site-header .m1-btn__icon i{background:var(--fg)}
 .menu-open .site-header .m1-btn__icon{background:#fff}
 </style>
-  <link rel="stylesheet" href="/assets/css/nacht.css?v=6">
+  <link rel="stylesheet" href="/assets/css/nacht.css?v=7">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1218,6 +1218,7 @@ ol.fx{list-style:none;margin:0;padding:0}
     </div>
   </header>
 
+  <div class="cs-dunkel" data-nacht>
   <section class="flowsec flowsec--dark" aria-labelledby="chat-h">
     <div class="wrap flowwrap">
       <h2 class="label flow__label" id="chat-h">Ein Gespräch, wie es auf der Website läuft</h2>
@@ -1232,14 +1233,23 @@ ol.fx{list-style:none;margin:0;padding:0}
           <ol class="cside__list"><li class="cside__i" data-step="0"><svg class="ico cside__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><strong>Zustimmung geprüft</strong><span>Im Code, vor jedem Wort der KI.</span></div></li><li class="cside__i" data-step="1"><svg class="ico cside__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 9h6M7 13h10M7 17h4"/></svg><div><strong>Rechtsgebiet erkannt</strong><span>Aus der Schilderung des Besuchers.</span></div></li><li class="cside__i" data-step="2"><svg class="ico cside__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M10 8.5a2 2 0 1 1 2.8 1.8c-.5.25-.8.7-.8 1.2v.5M12 14v.3"/></svg><div><strong>Gezielte Rückfrage</strong><span>Aus dem Katalog für dieses Rechtsgebiet.</span></div></li><li class="cside__i" data-step="3"><svg class="ico cside__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><div><strong>Kontakt erfasst</strong><span>Name und Mail für den Rückruf.</span></div></li><li class="cside__i" data-step="4"><svg class="ico cside__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3H5v18h14V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div><strong>Übergabe</strong><span>PDF an die Kanzlei, Bestätigung an den Besucher.</span></div></li></ol>
         </div>
       </div>
+    </div>
+  </section>
 
-      <h2 class="label flow__label">Der Bot-Bauer: aus einer Website-URL wird ein Kanzlei-Bot</h2>
+  <section class="flowsec flowsec--dark" aria-labelledby="der-bot-bauer-aus-einer--2">
+    <div class="wrap flowwrap">
+      <h2 class="label flow__label" id="der-bot-bauer-aus-einer--2">Der Bot-Bauer: aus einer Website-URL wird ein Kanzlei-Bot</h2>
       <div class="a-box" data-fx><div class="a-rel"><span class="a-line"></span><ol class="fx a"><li class="fx-i a-i"><span class="a-node"><svg class="ico a-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span class="a-n">01</span><strong>URL eingeben</strong><span class="a-d">Die Kanzlei nennt ihre Website.</span></li><li class="fx-i a-i"><span class="a-node"><svg class="ico a-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M7 12h10"/></svg></span><span class="a-n">02</span><strong>Website lesen</strong><span class="a-d">Ein Crawler erfasst die Textseiten, Medien bleiben außen vor.</span></li><li class="fx-i a-i"><span class="a-node"><svg class="ico a-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 9h6M7 13h10M7 17h4"/></svg></span><span class="a-n">03</span><strong>Daten herauslesen</strong><span class="a-d">Eine KI liest Name, Kontakt, Standorte und Rechtsgebiete heraus und darf nichts erfinden.</span></li><li class="fx-i a-i"><span class="a-node"><svg class="ico a-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M10 8.5a2 2 0 1 1 2.8 1.8c-.5.25-.8.7-.8 1.2v.5M12 14v.3"/></svg></span><span class="a-n">04</span><strong>Rückfragen erzeugen</strong><span class="a-d">Pro Rechtsgebiet entsteht ein Katalog gezielter Rückfragen.</span></li><li class="fx-i a-i"><span class="a-node"><svg class="ico a-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="4" y="4" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><path d="M13.5 15l1.5 1.5 3-3"/></svg></span><span class="a-n">05</span><strong>Vorlage befüllen</strong><span class="a-d">Eine geprüfte Bot-Vorlage wird kopiert und nur inhaltlich befüllt.</span></li><li class="fx-i a-i is-human"><span class="a-node"><svg class="ico a-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="a-n">06</span><strong>Freigabe</strong><span class="a-d">Bevor der Bot live geht, gibt ein Mensch ihn frei.</span></li></ol></div></div>
+    </div>
+  </section>
 
-      <h2 class="label flow__label">Was die KI bewusst nicht darf</h2>
+  <section class="flowsec flowsec--dark" aria-labelledby="was-die-ki-bewusst-nicht-3">
+    <div class="wrap flowwrap">
+      <h2 class="label flow__label" id="was-die-ki-bewusst-nicht-3">Was die KI bewusst nicht darf</h2>
       <ul class="guards"><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><strong>Keine Rechtsberatung</strong><span class="flow__d">Der Assistent nimmt Anliegen auf und leitet weiter. Er bewertet keinen Fall, darauf weist er in jeder Begrüßung hin.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><strong>Zustimmung im Code</strong><span class="flow__d">Ob der Besucher zugestimmt hat, prüft der Code vor dem Sprachmodell. Die KI kann das nicht umgehen.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><strong>Nur Website-Wissen</strong><span class="flow__d">Antworten kommen aus den Inhalten der Kanzlei-Website, nicht aus freiem Weltwissen. Das hält die KI bei den Fakten.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="4" y="4" width="10" height="10"/><rect x="10" y="10" width="10" height="10"/><path d="M13.5 15l1.5 1.5 3-3"/></svg><strong>Geprüfte Vorlage</strong><span class="flow__d">Jeder Kanzlei-Bot ist die Kopie eines geprüften Ablaufs statt frei generiert. Das macht ihn vorhersagbar.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 8.5h8M8 12h5"/></svg><strong>Ehrliche Versprechen</strong><span class="flow__d">Alle Werbeaussagen wurden gegen den Code geprüft. Acht, die nicht gedeckt waren, sind gestrichen.</span></li></ul>
     </div>
   </section>
+  </div>
 
   <div class="cs-body grid wrap">
     <dl class="cs-facts">
@@ -1468,6 +1478,6 @@ ol.fx{list-style:none;margin:0;padding:0}
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on=es[0].isIntersecting; if(on) f() }).observe(sec); else { on=true; f() }
 })();
 </script>
-<script src="/assets/js/nacht.js?v=6" defer></script>
+<script src="/assets/js/nacht.js?v=7" defer></script>
 </body>
 </html>
