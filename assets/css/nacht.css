@@ -319,32 +319,52 @@
    Zielseite plus deren Logo - ein Farbblock auf schwarzem Grund ist auf
    einen Blick als "hier geht es weiter" zu erkennen. Beim Darueberfahren
    kippt es auf Weiss. */
+/* Der Block ist jetzt weiss statt bunt: die Seite laeuft schwarz, dann
+   weiss, dann wieder schwarz in den Kontaktblock. Die Markenfarbe der
+   Zielseite bleibt als Signal in der Zeile "Naechste Arbeit" und
+   uebernimmt beim Darueberfahren die ganze Flaeche - das ist der
+   Uebergang, nicht ein harter Umschlag. */
 .weiter{display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
   grid-template-areas:"logo kopf pfeil" "logo name pfeil";
   align-items:center;gap:.4rem clamp(1rem,2.5vw,2rem);
-  padding:clamp(1.25rem,2.6vw,2rem) var(--pad);text-decoration:none;
-  background:var(--ziel);color:var(--fg);border-top:0;
-  transition:background-color .25s linear,color .25s linear}
+  padding:clamp(1.5rem,3vw,2.5rem) var(--pad);text-decoration:none;
+  background:#F9F9F9;color:var(--fg);border:0;
+  transition:background-color .35s cubic-bezier(.25,1,.5,1),color .35s linear}
 .weiter__logo{grid-area:logo;flex:none;width:clamp(3.25rem,6vw,5.25rem);aspect-ratio:1;
-  background:#F9F9F9;border:var(--b2) solid var(--fg);display:grid;place-items:center;overflow:hidden}
+  display:grid;place-items:center;overflow:hidden;
+  transition:background-color .35s cubic-bezier(.25,1,.5,1)}
 .weiter__logo img{width:100%;height:100%;object-fit:contain;display:block}
 .weiter__kopf{grid-area:kopf;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .9rem;
   font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.weiter__kopf small{font-size:inherit;color:var(--fg)}
-.weiter__kopf em{font-style:normal;color:rgba(10,10,10,.6)}
+.weiter__kopf small{font-size:inherit;color:var(--ziel);transition:color .35s linear}
+.weiter__kopf em{font-style:normal;color:var(--gray,#6b6b6b)}
 .weiter__name{grid-area:name;font-weight:900;text-transform:uppercase;
   letter-spacing:-.04em;line-height:.9;font-size:clamp(2rem,6vw,5rem)}
 .weiter__pfeil{grid-area:pfeil;flex:none;width:clamp(2.25rem,5vw,4.25rem);height:auto;
   transition:transform .35s cubic-bezier(.25,1,.5,1)}
-.weiter:hover,.weiter:focus-visible{background:#F9F9F9;color:var(--fg)}
+.weiter:hover,.weiter:focus-visible{background:var(--ziel)}
+.weiter:hover .weiter__kopf small,.weiter:focus-visible .weiter__kopf small{color:var(--fg)}
 .weiter:hover .weiter__pfeil,.weiter:focus-visible .weiter__pfeil{transform:translateX(14px)}
 @media (max-width:39.99rem){
   .weiter{grid-template-columns:auto minmax(0,1fr);
     grid-template-areas:"logo kopf" "name name" "pfeil pfeil";row-gap:.75rem}
   .weiter__pfeil{justify-self:end}
 }
-@media (prefers-reduced-motion:reduce){.weiter,.weiter__pfeil{transition:none}}
+@media (prefers-reduced-motion:reduce){.weiter,.weiter__logo,.weiter__pfeil,.weiter__kopf small{transition:none}}
+
+/* ===================================================================
+   SCHWARZE RAHMEN AN BILDERN RAUS
+   Das Hero-Foto auf der Startseite, die Logos in den Case-Koepfen und
+   das Logo im Weiter-Block hatten alle einen harten schwarzen Rahmen.
+   Auf Schwarz ist er unsichtbar und frisst nur Platz, auf Weiss wirkt
+   er billig. Die Trennung kommt jetzt aus der Flaeche selbst: helle
+   Kachel auf dunklem Grund, gedaempfte Kachel auf weissem Grund.
+   =================================================================== */
+.hero__photo{border:0}
+.cs-logo{border:0}
+.cs-kopf .cs-logo{background:#F9F9F9}
+.weiter__logo{background:var(--muted,#EAE5DC)}
 
 
 
