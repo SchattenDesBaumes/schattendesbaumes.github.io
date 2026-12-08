@@ -539,3 +539,30 @@
 .seite .cs-foot__hook{color:#fff;padding-block:clamp(2rem,4vw,3rem) clamp(1.5rem,3vw,2.25rem)}
 .seite .cs-foot__hook span{color:#9A958D}
 .seite .weiter{border-top:1px solid rgba(249,249,249,.18)}
+
+
+/* ===================================================================
+   EMS LOCCUM: Broschuere links, Logos rechts
+   Vorgabe aus der Aenderungsliste (F2): 01 linksbuendig, Logos rechts
+   daneben - helles Logo oben, dunkles darunter - beide Spalten enden
+   auf derselben Hoehe. Farben darunter, gleiche Breite, naeher dran.
+   "Die Seiten" ist entfallen.
+   =================================================================== */
+.em-paar{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.em-paar__links,.em-paar__rechts{display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.em-farben{padding-top:0;border-top:0}
+@media (min-width:64rem){
+  /* Gemeinsame Hoehe fuer beide Spalten, gedeckelt auf einen Bildschirm.
+     Ohne den Deckel zieht die gestapelte Logospalte das Paar in die
+     Laenge und die Broschuere bekommt eine leere weisse Flaeche. */
+  .em-paar{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    gap:clamp(1.25rem,2.5vw,2rem);align-items:stretch;
+    --h:clamp(19rem,calc(100svh - var(--hdr-h,68px) - 13rem),28rem)}
+  .em-paar__links .em-hero{max-width:none;height:var(--h);margin:0;display:flex}
+  .em-paar__links .em-hero img{width:100%;height:100%;object-fit:contain;min-height:0}
+  .em-paar__rechts .em-logos{height:var(--h);display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:.6rem;max-height:none;margin:0}
+  .em-paar__rechts .em-logo{min-height:0;margin:0;display:grid;place-items:center;overflow:hidden}
+  .em-paar__rechts .em-logos .em-logo img{width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain}
+  .em-paar__rechts .em-logos__txt{align-self:end;padding:.6rem .85rem;font-size:.8125rem}
+}
