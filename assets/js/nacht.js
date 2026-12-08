@@ -38,9 +38,13 @@
   };
   var NAMEN=Object.keys(FORM);
   var EBENEN=[
-    {k:'fern',  n:7, gr:[16,27], op:[.065,.105], dauer:[150,240], bahn:[2.5,6], orange:.30, stufe:0},
-    {k:'mitte', n:6, gr:[10,17], op:[.095,.145], dauer:[105,175], bahn:[4,9],   orange:.28, stufe:1},
-    {k:'nah',   n:4, gr:[6,12],  op:[.14,.21],   dauer:[70,130],  bahn:[6,13],  orange:.25, stufe:2}
+    {k:'fern',  n:7, gr:[16,27], op:[.065,.105], dauer:[150,240], bahn:[2.5,6], orange:.30, stufe:0, mehr:1},
+    {k:'mitte', n:6, gr:[10,17], op:[.095,.145], dauer:[105,175], bahn:[4,9],   orange:.28, stufe:1, mehr:1.4},
+    /* 'nah' ist die einzige Ebene, die als Form und nicht als Schleier
+       gelesen wird (blur 7px). Auf einer ganzen Unterseite (kraft > 1)
+       kommen davon mehr dazu, sonst sieht man dort nur Licht. Der Hero
+       der Startseite laeuft mit kraft 1 und bleibt unveraendert. */
+    {k:'nah',   n:4, gr:[6,12],  op:[.14,.21],   dauer:[70,130],  bahn:[6,13],  orange:.25, stufe:2, mehr:1.8}
   ];
 
   var stilBlock=null, zaehler=0;
@@ -61,17 +65,24 @@
     {k:'nah',   n:3, gr:[28,52], op:[.17,.23], dauer:[80,140],  bahn:[5,10], orange:.28, stufe:1}
   ];
 
-  function baueFeld(feld, flach, dichte){
+  function baueFeld(feld, flach, dichte, farbe, kraft){
     var regeln=[];
     dichte = dichte || 1;
+    /* Markenfarbe der gezeigten Arbeit. Ohne Angabe das Hausorange. */
+    var FO = farbe || O, FL = farbe || L;
+    /* kraft hebt Deckkraft und Farbanteil der Formen an. Auf einer ganzen
+       Unterseite liegen die Formen hinter viel leerer schwarzer Flaeche und
+       unter dem Rauchlicht - mit den Hero-Werten verschwinden sie dort.
+       Der Hero selbst laeuft weiter mit kraft = 1. */
+    kraft = kraft || 1;
     (flach ? EBENEN_FLACH : EBENEN).forEach(function(E){
       var lage=document.createElement('div');
       lage.className='lage '+E.k+(flach?' flach':'');
-      var anzahl=Math.round(E.n*dichte);
+      var anzahl=Math.round(E.n*dichte*(kraft>1 ? (E.mehr||1) : 1));
       for(var i=0;i<anzahl;i++){
         var name=pick(NAMEN), gr=r(E.gr[0],E.gr[1]);
-        var farbe=Math.random()<E.orange ? (Math.random()<.4?L:O) : W;
-        var endOp=r(E.op[0],E.op[1]);
+        var farbe=Math.random()<Math.min(E.orange*kraft,.6) ? (Math.random()<.4?FL:FO) : W;
+        var endOp=Math.min(r(E.op[0],E.op[1])*kraft, .40);
 
         var huelle=document.createElement('s');   /* macht den Eingang */
         if(flach){
@@ -136,7 +147,7 @@
     return (+m[0]*.299 + +m[1]*.587 + +m[2]*.114) < 70;
   }
 
-  var KANDIDATEN='section, header.site-header, .band, .works-foot, .contact, .cs-dark, [data-nacht]';
+  var KANDIDATEN='[data-nacht], section, header.site-header, .band, .works-foot, .contact, .cs-dark';
   var wirte=[];
 
   document.querySelectorAll(KANDIDATEN).forEach(function(el){
@@ -149,7 +160,7 @@
 
     el.classList.add('nacht-wirt','nacht-ruht');
     var schirm=Math.max(window.innerHeight,600);
-    var dichte=Math.min(5, Math.max(1, Math.round(h/schirm)));
+    var dichte=Math.min(9, Math.max(1, Math.round(h/schirm)));
     el.setAttribute('data-dichte', dichte);
     if(h >= 110){
       var feld=document.createElement('div');
@@ -179,7 +190,7 @@
           e.target.classList.remove('nacht-ruht');
           if(e.target.getAttribute('data-feld-offen')==='1'){
             e.target.removeAttribute('data-feld-offen');
-            baueFeld(e.target.querySelector('.feld'), e.target.hasAttribute('data-flach'), +e.target.getAttribute('data-dichte')||1);
+            baueFeld(e.target.querySelector('.feld'), e.target.hasAttribute('data-flach'), +e.target.getAttribute('data-dichte')||1, e.target.getAttribute('data-nacht-farbe'), +e.target.getAttribute('data-nacht-kraft')||1);
           }
         } else {
           e.target.classList.add('nacht-ruht');
@@ -192,7 +203,7 @@
   } else {
     wirte.forEach(function(w){
       w.classList.remove('nacht-ruht');
-      var f=w.querySelector('.feld'); if(f) baueFeld(f, w.hasAttribute('data-flach'), +w.getAttribute('data-dichte')||1);
+      var f=w.querySelector('.feld'); if(f) baueFeld(f, w.hasAttribute('data-flach'), +w.getAttribute('data-dichte')||1, w.getAttribute('data-nacht-farbe'), +w.getAttribute('data-nacht-kraft')||1);
     });
   }
 })();

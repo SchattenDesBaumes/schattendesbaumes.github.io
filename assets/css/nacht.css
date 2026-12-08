@@ -36,12 +36,20 @@
 
 .rauch{position:absolute;inset:-25%;z-index:-2;pointer-events:none;mix-blend-mode:screen;filter:blur(44px)}
 .rauch i{position:absolute;display:block;border-radius:50%;will-change:transform}
-.rauch .a{width:46%;aspect-ratio:1;right:4%;top:-14%;
-  background:radial-gradient(circle,rgba(241,96,1,.22),transparent 66%);animation:n-zieh1 46s ease-in-out infinite}
-.rauch .b{width:34%;aspect-ratio:1;right:22%;bottom:-24%;
-  background:radial-gradient(circle,rgba(193,8,1,.17),transparent 68%);animation:n-zieh2 63s ease-in-out infinite}
-.rauch .c{width:28%;aspect-ratio:1;left:-6%;bottom:-18%;
-  background:radial-gradient(circle,rgba(232,80,2,.12),transparent 68%);animation:n-zieh2 72s ease-in-out infinite reverse}
+/* Das Rauchlicht lag hart auf Orange und hat die Markenfarbe der Formen
+   jedes Mal uebertuencht - der Nomo-Kopf leuchtete orange statt blau.
+   Es nimmt jetzt dieselbe Farbe wie die Formen (--marke-feld), per
+   Vorgabe das Hausorange. Erste Zeile ist der Rueckfall fuer Browser
+   ohne color-mix. */
+.rauch .a{width:46%;aspect-ratio:1;right:4%;top:-14%;animation:n-zieh1 46s ease-in-out infinite;
+  background:radial-gradient(circle,rgba(241,96,1,.22),transparent 66%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--marke-feld,#F16001) 24%,transparent),transparent 66%)}
+.rauch .b{width:34%;aspect-ratio:1;right:22%;bottom:-24%;animation:n-zieh2 63s ease-in-out infinite;
+  background:radial-gradient(circle,rgba(193,8,1,.17),transparent 68%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--marke-feld,#C10801) 18%,transparent),transparent 68%)}
+.rauch .c{width:28%;aspect-ratio:1;left:-6%;bottom:-18%;animation:n-zieh2 72s ease-in-out infinite reverse;
+  background:radial-gradient(circle,rgba(232,80,2,.12),transparent 68%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--marke-feld,#E85002) 15%,transparent),transparent 68%)}
 @keyframes n-zieh1{0%{transform:translate3d(0,0,0) scale(1)}28%{transform:translate3d(-5%,4%,0) scale(1.1)}
   55%{transform:translate3d(3%,-3%,0) scale(.94)}78%{transform:translate3d(-2%,6%,0) scale(1.06)}100%{transform:translate3d(0,0,0) scale(1)}}
 @keyframes n-zieh2{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(7%,-6%,0) scale(1.14)}
@@ -245,3 +253,158 @@
   .cs-text{gap:1.25rem}
   .cs-block h3{margin-bottom:.5rem}
 }
+
+/* ===================================================================
+   B1 — EINHEITLICHER SEITENKOPF
+   Jede Unterseite beginnt gleich: dunkle Flaeche mit dem Tiefenfeld,
+   darin Brotkrume, Kicker, Logo, Titel, Subline und Chips. Die Formen
+   im Feld laufen weiss plus die Farbe der gezeigten Marke - gesetzt je
+   Seite ueber data-nacht-farbe, abgelesen aus dem jeweiligen Logo und
+   fuer schwarzen Grund aufgehellt.
+   Die Kante zum schwarzen Header kommt nicht aus einem Rahmen (schwarz
+   auf schwarz waere unsichtbar), sondern aus dem Feld selbst plus einer
+   hellen Haarlinie.
+   =================================================================== */
+.cs-kopf{background:var(--fg);color:#fff;border-bottom:var(--b) solid var(--fg);
+  box-shadow:inset 0 1px 0 rgba(249,249,249,.16)}
+.cs-kopf .ref-top{background:transparent;color:#fff;
+  padding-block:clamp(1.5rem,3vw,2.25rem) clamp(.75rem,1.5vw,1.25rem)}
+.cs-kopf .back,.cs-kopf .back:hover{color:#fff}
+.cs-kopf .back:hover{opacity:.7}
+.cs-kopf .av-kicker{color:var(--marke,#FF8A2E)}
+.cs-kopf .cs-head{padding-block:0 clamp(1.75rem,3.5vw,2.75rem)}
+.cs-kopf .cs-title,.cs-kopf .h1{color:#fff}
+.cs-kopf .cs-sub{color:#CFCAC2}
+.cs-kopf .cs-tags span{border-color:rgba(249,249,249,.45);color:#fff}
+.cs-kopf .cs-logo{background:#F9F9F9}
+/* Titel-Unterstrich lag auf var(--accent); auf dunklem Grund nimmt er
+   die Markenfarbe auf, damit Kopf und Formen zusammengehoeren. */
+.cs-kopf .cs-title::after{background:var(--marke,var(--accent))}
+
+/* ===================================================================
+   B2 — STRICHE RAUS
+   Der kurze orange Strich vor jeder Marke ("— WORUM ES GING") stand auf
+   jeder Unterseite und ist das Erkennungszeichen jedes KI-Entwurfs.
+   Ersatz: die Marke bekommt eine Linie unter sich, genau so breit wie
+   das Wort. Das ist Satz, keine Deko, und passt zur Rahmensprache.
+   =================================================================== */
+.cs-block h3::before{display:none!important}
+.cs-block h3{display:inline-flex;width:fit-content;gap:0;
+  border-bottom:2px solid var(--accent);padding-bottom:.3rem;margin-bottom:.9rem}
+.flowsec--dark .flow__label::after{display:none!important}
+.flowsec--dark .flow__label{display:inline-flex;width:fit-content;
+  border-bottom:2px solid var(--marke,var(--accent));padding-bottom:.3rem}
+
+/* ===================================================================
+   B3 — WEITER-SEKTION
+   Vorher standen links ein fallbezogener Aufruf mit Knopf und rechts ein
+   weisser Kasten mit dem naechsten Projekt, getrennt durch einen Strich.
+   Zwei Dinge haben um dieselbe Aufmerksamkeit gekaempft, und der Knopf
+   "Kontakt aufnehmen" stand 400 px ueber dem Kontaktblock, der genau
+   dasselbe anbietet - also zweimal derselbe Aufruf.
+   Jetzt: der fallbezogene Satz bleibt als ruhige Zeile (ohne zweiten
+   Knopf), darunter bekommt die naechste Arbeit die volle Breite. Beim
+   Darueberfahren faerbt sich das Band in der Farbe der Zielseite, nicht
+   im Hausorange - man sieht vorher, wohin man geht.
+   =================================================================== */
+.cs-foot{display:block;border-top:0}
+.cs-foot__hook{margin:0;padding:clamp(1.75rem,3.5vw,2.75rem) var(--pad) clamp(1.25rem,2.5vw,1.75rem);
+  font-size:clamp(1.375rem,2.6vw,2.25rem);font-weight:900;text-transform:uppercase;
+  letter-spacing:-.035em;line-height:1;color:#fff;max-width:22ch}
+.cs-foot__hook span{display:block;margin-top:.7rem;font-size:.9375rem;font-weight:400;
+  text-transform:none;letter-spacing:0;line-height:1.5;color:#9A958D;max-width:46ch}
+
+/* Das Band liegt sonst als dunkle Flaeche auf einer dunklen Seite und
+   verschwindet. Es bekommt deshalb im Ruhezustand die volle Farbe der
+   Zielseite plus deren Logo - ein Farbblock auf schwarzem Grund ist auf
+   einen Blick als "hier geht es weiter" zu erkennen. Beim Darueberfahren
+   kippt es auf Weiss. */
+.weiter{display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"logo kopf pfeil" "logo name pfeil";
+  align-items:center;gap:.4rem clamp(1rem,2.5vw,2rem);
+  padding:clamp(1.25rem,2.6vw,2rem) var(--pad);text-decoration:none;
+  background:var(--ziel);color:var(--fg);border-top:0;
+  transition:background-color .25s linear,color .25s linear}
+.weiter__logo{grid-area:logo;flex:none;width:clamp(3.25rem,6vw,5.25rem);aspect-ratio:1;
+  background:#F9F9F9;border:var(--b2) solid var(--fg);display:grid;place-items:center;overflow:hidden}
+.weiter__logo img{width:100%;height:100%;object-fit:contain;display:block}
+.weiter__kopf{grid-area:kopf;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .9rem;
+  font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.weiter__kopf small{font-size:inherit;color:var(--fg)}
+.weiter__kopf em{font-style:normal;color:rgba(10,10,10,.6)}
+.weiter__name{grid-area:name;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.04em;line-height:.9;font-size:clamp(2rem,6vw,5rem)}
+.weiter__pfeil{grid-area:pfeil;flex:none;width:clamp(2.25rem,5vw,4.25rem);height:auto;
+  transition:transform .35s cubic-bezier(.25,1,.5,1)}
+.weiter:hover,.weiter:focus-visible{background:#F9F9F9;color:var(--fg)}
+.weiter:hover .weiter__pfeil,.weiter:focus-visible .weiter__pfeil{transform:translateX(14px)}
+@media (max-width:39.99rem){
+  .weiter{grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"logo kopf" "name name" "pfeil pfeil";row-gap:.75rem}
+  .weiter__pfeil{justify-self:end}
+}
+@media (prefers-reduced-motion:reduce){.weiter,.weiter__pfeil{transition:none}}
+
+
+
+/* ===================================================================
+   EINE NACHTFLAECHE FUER DIE GANZE UNTERSEITE
+   Vorher waren Kopf, Bildstrecke und Fussband drei eigene dunkle
+   Bloecke. Auch mit demselben Feld blieb jeder ein Brett mit eigener
+   Kante - die Seite wirkte zerschnitten. Jetzt traegt EINE Flaeche die
+   ganze Seite, mit genau einem Feld und einer Vignette. Die hellen
+   Bereiche liegen als Inseln darauf, der Nachtgrund laeuft an ihnen
+   vorbei und hinter ihnen weiter. Keine Haarlinien mehr, keine Rahmen
+   zwischen dunklen Bereichen: es gibt keine zwei mehr.
+   --marke       Textfarbe, mind. 4,5:1 gegen Schwarz (WCAG AA)
+   --marke-feld  Farbe der unscharfen Formen, Leuchtdichte mind. 0,22
+   =================================================================== */
+.nacht-seite{background:var(--fg);color:#fff;position:relative;isolation:isolate}
+/* :not() ist hier tragend: .feld, .rauch und .wand sind ebenfalls direkte
+   Kinder. Ohne den Ausschluss bekamen sie position:relative statt absolute
+   - .feld hatte dadurch Hoehe 0 und hat mit overflow:hidden saemtliche
+   Formen weggeschnitten. Sichtbar blieb nur das Rauchlicht, weil dessen
+   Farbe auf den <i>-Kindern liegt und nicht auf .rauch selbst. */
+.nacht-seite > *:not(.feld):not(.rauch):not(.wand),
+.nacht-seite .cs-kopf,
+.nacht-seite .cs-dunkel,
+.nacht-seite .cs-foot,
+.nacht-seite .contact{position:relative;z-index:3;background:transparent;
+  border-top:0;border-bottom:0;box-shadow:none}
+.nacht-seite .cs-dunkel > .flowsec{background:transparent;border:0}
+
+/* Helle Bereiche werden zu Inseln: Luft ringsum, damit der Nachtgrund
+   sichtbar daran vorbeilaeuft. Das ist der Unterschied zwischen
+   "Brett auf Brett" und "Blatt auf einer Flaeche". */
+.nacht-seite .cs-body,
+.nacht-seite .deck{background:var(--bg);color:var(--fg);
+  margin:clamp(1.5rem,3vw,2.75rem) clamp(1rem,3.5vw,3.5rem);
+  border:0;border-radius:2px}
+.nacht-seite .cs-body{min-height:0}
+
+/* Die Vignette gehoert jetzt der ganzen Seite, nicht jedem Block.
+   Als Mittelellipse ueber 6000 px wuerde sie oben und unten absaufen,
+   deshalb hier ein ruhiger Verlauf statt eines Kreises. */
+.nacht-seite > .wand{background:linear-gradient(180deg,
+  transparent 0,transparent 92%,rgba(10,10,10,.35) 100%)}
+
+/* Markenfarben */
+.nacht-seite .av-kicker,
+.nacht-seite .cs-next small{color:var(--marke)}
+.nacht-seite .cs-title::after{background:var(--marke)}
+.nacht-seite .flowsec--dark .flow__label{border-bottom-color:var(--marke)}
+.nacht-seite .flowsec--dark .flow__label::before{color:var(--marke)}
+
+/* ===================================================================
+   FORMEN VOR DAS LICHT
+   .rauch lag auf z-index -2, .feld auf -3: das Licht lag also UEBER den
+   Formen. Mit mix-blend-mode:screen hellt es alles darunter auf - die
+   Formen wurden ins Leuchten hineingebuegelt und waren weg. Man sah nur
+   noch das Licht.
+   Auf den Unterseiten wird die Reihenfolge getauscht: Licht nach hinten,
+   Formen davor. Dann liest man sie als Formen vor dem Leuchten.
+   Der Hero der Startseite bleibt unangetastet.
+   =================================================================== */
+.nacht-seite > .feld{z-index:-2}
+.nacht-seite > .rauch{z-index:-3}

@@ -1134,6 +1134,51 @@ ol.fx{list-style:none;margin:0;padding:0}
 .site-header .m1-btn__icon{background:var(--accent)}
 .site-header .m1-btn__icon i{background:var(--fg)}
 .menu-open .site-header .m1-btn__icon{background:#fff}
+
+/* ===== C2: Spot und Bedingungen nebeneinander =================
+   Vorher zwei volle Abschnitte untereinander - zweimal scrollen fuer
+   zwei Dinge, die zusammengehoeren. Jetzt eine Buehne: links der Spot,
+   rechts die drei Bedingungen gestapelt. align-items:stretch plus
+   flex:1 auf der Liste sorgt dafuer, dass beide Spalten unten auf
+   derselben Hoehe enden, egal wie hoch das Video ausfaellt. */
+.st-duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:clamp(1rem,2.2vw,2rem);align-items:stretch}
+.st-duo__spot,.st-duo__gu{display:flex;flex-direction:column;min-width:0}
+.st-duo__gu .guards{flex:1}
+.st-duo .flow__label{margin-bottom:.8rem}
+.guards--stapel{grid-template-columns:minmax(0,1fr);align-content:stretch}
+.guards--stapel li{border-right:0;border-bottom:var(--b2) solid var(--fg);justify-content:center}
+.guards--stapel li:last-child{border-bottom:0}
+@media (max-width:63.99rem){
+  .st-duo{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .guards--stapel li{padding:.85rem .9rem}
+}
+
+/* ===== C3: die drei Icons in Bewegung ==========================
+   transform-box:view-box, damit transform-origin in viewBox-Einheiten
+   rechnet - ohne das dreht sich alles um die linke obere Ecke. */
+.ico--ton g,.ico--geh g,.ico--uhr g{transform-box:view-box}
+.ico--ton .ton__welle{opacity:0}
+.ico--geh .geh__arm{transform-origin:13px 9.2px}
+.ico--geh .geh__bein1,.ico--geh .geh__bein2{transform-origin:13px 13.5px}
+.ico--uhr .uhr__zeiger{transform-origin:12px 12px}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Ohne Ton: Kreuz und Schallwellen wechseln sich ab */
+  .ico--ton .ton__x{animation:ton-x 3.2s steps(1,end) infinite}
+  .ico--ton .ton__welle{animation:ton-welle 3.2s steps(1,end) infinite}
+  /* Im Vorbeigehen: laeuft auf der Stelle */
+  .ico--geh .geh__bein1{animation:geh-b 1s ease-in-out infinite alternate}
+  .ico--geh .geh__bein2{animation:geh-b 1s ease-in-out infinite alternate-reverse}
+  .ico--geh .geh__arm{animation:geh-a 1s ease-in-out infinite alternate-reverse}
+  /* 10 bis 15 Sekunden: ein Tick pro Sekunde, nach 12 Sekunden eine Runde */
+  .ico--uhr .uhr__zeiger{animation:uhr-tick 12s steps(12,end) infinite}
+}
+@keyframes ton-x{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes ton-welle{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@keyframes geh-b{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes geh-a{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes uhr-tick{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 </style>
   <link rel="stylesheet" href="/assets/css/nacht.css?v=7">
 </head>
@@ -1167,14 +1212,14 @@ ol.fx{list-style:none;margin:0;padding:0}
 
 <main id="inhalt">
 <div class="frame">
+<div class="nacht-seite" data-nacht data-nacht-kraft="1.8" data-nacht-farbe="#3379FF" style="--marke:#3D7FFF;--marke-feld:#3379FF">
 
+<article class="cs" id="case" aria-labelledby="case-h">
+<div class="cs-kopf">
 <header class="ref-top grid wrap" id="top">
   <a class="back" href="/#arbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Alle Arbeiten</a>
   <p class="label av-kicker">Case Study · Motion Design</p>
 </header>
-
-
-<article class="cs" id="case" aria-labelledby="case-h">
   <header class="cs-head grid wrap">
     <div class="cs-headrow">
       <div class="cs-logo bg-muted"><img src="/assets/img/arbeiten/stroeer-logo.webp" width="240" height="240" alt="Logo von Ströer"></div>
@@ -1187,23 +1232,25 @@ ol.fx{list-style:none;margin:0;padding:0}
       </div>
     </div>
   </header>
+</div>
 
-  <div class="cs-dunkel" data-nacht>
+  <div class="cs-dunkel">
   <section class="flowsec flowsec--dark" aria-labelledby="vid-h">
     <div class="wrap flowwrap">
+      <div class="st-duo">
+        <div class="st-duo__spot">
       <h2 class="label flow__label" id="vid-h">Der Spot</h2>
       <div class="yt" id="yt" data-id="tD_hXvvS_pk">
         <img class="yt__poster" src="/assets/img/arbeiten/buehne/stroeer-poster-1600.webp" srcset="/assets/img/arbeiten/buehne/stroeer-poster-800.webp 800w, /assets/img/arbeiten/buehne/stroeer-poster-1600.webp 1600w" sizes="(min-width:1100px) 1100px, 100vw" width="1600" height="900" alt="">
         <button type="button" class="yt__btn" aria-label="Spot abspielen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><span>Spot abspielen</span></button>
         <p class="yt__note">Beim Abspielen wird das Video von YouTube geladen. Dabei werden Daten an YouTube (Google) übertragen. <a href="/datenschutz/">Datenschutz</a></p>
       </div>
-    </div>
-  </section>
-
-  <section class="flowsec flowsec--dark" aria-labelledby="drei-bedingungen-die-all-2">
-    <div class="wrap flowwrap">
+        </div>
+        <div class="st-duo__gu">
       <h2 class="label flow__label" id="drei-bedingungen-die-all-2">Drei Bedingungen, die alles bestimmt haben</h2>
-      <ul class="guards guards--3"><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><strong>Ohne Ton</strong><span class="flow__d">Die Screens in den Stationen laufen stumm. Alles muss über Bild und Bewegung verstanden werden.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-7 3 3v5M8 12l2-4h4l2 4 3 1M12 14l-3-1"/></svg><strong>Im Vorbeigehen</strong><span class="flow__d">Die meisten sehen nur kurz hin. Deshalb ist der Stil bewusst reduziert.</span></li><li><svg class="ico guard__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>10 bis 15 Sekunden</strong><span class="flow__d">Für die ganze Aussage bleibt nur ein kurzer Spot.</span></li></ul>
+      <ul class="guards guards--stapel"><li><svg class="ico guard__ico ico--ton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><g class="ton__x"><path d="M17 9l5 6M22 9l-5 6"/></g><g class="ton__welle"><path d="M16.5 9.2a4 4 0 0 1 0 5.6"/><path d="M19.2 6.6a8 8 0 0 1 0 10.8"/></g></svg><strong>Ohne Ton</strong><span class="flow__d">Die Screens in den Stationen laufen stumm. Alles muss über Bild und Bewegung verstanden werden.</span></li><li><svg class="ico guard__ico ico--geh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M13 7v6.5"/><g class="geh__arm"><path d="M13 9.2l-3.6 2.6"/></g><g class="geh__bein1"><path d="M13 13.5l-3.2 7.2"/></g><g class="geh__bein2"><path d="M13 13.5l3.2 7.2"/></g></svg><strong>Im Vorbeigehen</strong><span class="flow__d">Die meisten sehen nur kurz hin. Deshalb ist der Stil bewusst reduziert.</span></li><li><svg class="ico guard__ico ico--uhr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12h3.2" stroke-width="1.6"/><g class="uhr__zeiger"><path d="M12 12V6.2"/></g></svg><strong>10 bis 15 Sekunden</strong><span class="flow__d">Für die ganze Aussage bleibt nur ein kurzer Spot.</span></li></ul>
+        </div>
+      </div>
     </div>
   </section>
   </div>
@@ -1231,19 +1278,18 @@ ol.fx{list-style:none;margin:0;padding:0}
     </div>
   </div>
 
-  <div class="cs-foot">
-    <div class="cs-cta">
-      <p class="big">Bewegtbild, das ohne Ton wirkt?</p>
-      <div class="btn-row"><a class="btn btn--accent" href="/#kontakt">Kontakt aufnehmen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-      <p class="small">Vom Konzept bis zur fertigen Animation aus einer Hand.</p>
-    </div>
-    <a class="cs-next" href="/arbeiten/nomo/">
-      <small>Weiter</small>
-      <strong>Nomo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></strong>
-    </a>
-  </div>
 </article>
 
+
+  <div class="cs-foot">
+    <p class="cs-foot__hook">Bewegtbild, das ohne Ton wirkt?<span>Vom Konzept bis zur fertigen Animation aus einer Hand.</span></p>
+    <a class="weiter" href="/arbeiten/nomo/" style="--ziel:#6FA1D5">
+      <span class="weiter__logo"><img src="/assets/img/arbeiten/nomo-logo.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span>
+      <span class="weiter__kopf"><small>Nächste Arbeit</small><em>KI</em></span>
+      <span class="weiter__name">Nomo</span>
+      <svg class="weiter__pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
 <section class="sec contact on-dark" id="kontakt" aria-labelledby="kontakt-h">
   <svg class="contact__glow" aria-hidden="true" focusable="false">
     <defs>
@@ -1274,6 +1320,7 @@ ol.fx{list-style:none;margin:0;padding:0}
   </div>
   <div class="contact__bar" aria-hidden="true"></div>
 </section>
+</div>
 </div>
 </main>
 <footer class="footer">
