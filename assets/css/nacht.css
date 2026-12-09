@@ -566,3 +566,26 @@
   .em-paar__rechts .em-logos .em-logo img{width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain}
   .em-paar__rechts .em-logos__txt{align-self:end;padding:.6rem .85rem;font-size:.8125rem}
 }
+
+/* Auftritt beim Scrollen. Nur Deckkraft und Verschiebung - beides
+   laeuft auf der GPU und kostet kein Layout. */
+.seite .auf{opacity:0;transform:translateY(20px);
+  transition:opacity .55s linear,transform .65s cubic-bezier(.22,1,.36,1)}
+.seite .auf--da{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .seite .auf{opacity:1;transform:none;transition:none}
+}
+
+/* Letzte zu grosse Abschnitte enger ziehen */
+.seite .flowsec{--buehne:calc(100svh - var(--hdr-h,68px) - 13rem)}
+.seite .chatdemo{max-height:calc(100svh - var(--hdr-h,68px) - 12rem)}
+.seite .chatdemo .chat__body{min-height:0}
+@media (min-width:64rem){
+  .em-paar{--h:clamp(17rem,calc(100svh - var(--hdr-h,68px) - 15rem),25rem)}
+}
+.seite .cs-body{padding-block:clamp(1.5rem,3vw,2.5rem)}
+.seite .cs-text{gap:1.1rem}
+
+/* Polster lag doppelt: .flowsec UND .flowwrap hatten je padding-block.
+   Das waren rund 200 px Luft je Abschnitt. Nur noch die Sektion polstert. */
+.seite .flowsec > .flowwrap{padding-block:0;gap:clamp(1rem,2vw,1.6rem)}
